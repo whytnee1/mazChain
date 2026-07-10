@@ -22,6 +22,9 @@ const playfair = Playfair({
 export const metadata = {
   title: "mazChain | Secure. Smart. Decentralized.",
   description: "Securing Your Future in the Digital World",
+  icons: {
+    icon: "/mlogo.png",
+  },
 };
 
 export default function RootLayout({ children }) {
