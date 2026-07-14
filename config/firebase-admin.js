@@ -1,16 +1,14 @@
-import { initializeApp, cert, getApps } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 
-const app =
-  getApps().length > 0
-    ? getApps()[0]
-    : initializeApp({
-        credential: cert({
-          projectId: process.env.FIREBASE_PROJECT_ID,
-          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-         privateKey:
-  process.env.AUTH_FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-        }),
-      });
+const serviceAccount = {
+  projectId: process.env.AUTH_FIREBASE_PROJECT_ID,
+  clientEmail: process.env.AUTH_FIREBASE_CLIENT_EMAIL,
+  privateKey: process.env.AUTH_FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+};
+
+const app = !getApps().length 
+  ? initializeApp({ credential: cert(serviceAccount) }) 
+  : getApps()[0];
 
 export const adminAuth = getAuth(app);
