@@ -15,12 +15,12 @@ export default function LoginPage() {
   const [submitStatus, setSubmitStatus] = useState({ type: null, message: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
-  const [qrPayload, setQrPayload] = useState('https://mazchain.com/login');
+  const [qrPayload, setQrPayload] = useState('https://mazchain-tawny.vercel.app/');
 
   useEffect(() => {
     if (authMethod === 'qr') {
       const uniqueSessionId = Math.random().toString(36).substring(2, 15);
-      setQrPayload(`https://mazchain.com/auth/handshake?session=${uniqueSessionId}`);
+      setQrPayload(`https://mazchain-tawny.vercel.app/auth/handshake?session=${uniqueSessionId}`);
     }
   }, [authMethod]);
 
