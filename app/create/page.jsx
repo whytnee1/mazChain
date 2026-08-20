@@ -96,7 +96,7 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   return (
-    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] font-sans flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#f0b90b]/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#0ecb81]/5 rounded-full blur-[120px] pointer-events-none" />

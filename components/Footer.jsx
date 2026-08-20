@@ -8,7 +8,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-[#0b0e11] border-t border-[#2b3139] text-[#9096a2] font-sans pt-16 pb-8 relative overflow-hidden">
+    <footer className="w-full bg-[#0b0e11] border-t border-[#2b3139] text-[#9096a2] pt-16 pb-8 relative overflow-hidden" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* Background Image Container */}
       <div className="absolute inset-0 z-0 flex items-center justify-center opacity-10 pointer-events-none">
@@ -29,12 +29,6 @@ export default function Footer() {
         {/* BRAND COLUMN */}
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
-            {/* <span className="text-xl font-extrabold tracking-tight text-white">
-              maz<span className="text-[#f0b90b]">Chain</span>
-            </span>
-            <span className="text-[10px] font-mono bg-[#161a1e] text-[#0ecb81] border border-[#2b3139] px-1.5 py-0.5 rounded">
-              v2.4
-            </span> */}
             <div className="relative w-30 h-40">
               <Image 
                 src="/mazchain.png" 

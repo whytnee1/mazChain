@@ -170,7 +170,7 @@ export default function Home() {
   const topAssets = Object.values(marketData);
 
   return (
-    <main className="w-full bg-[#0b0e11] text-[#eaecef] font-sans min-h-screen selection:bg-[#f0b90b]/30 tracking-normal antialiased">
+    <main className="w-full bg-[#0b0e11] text-[#eaecef] min-h-screen selection:bg-[#f0b90b]/30 tracking-normal antialiased" style={{ fontFamily: 'Arial, sans-serif' }}>
 
        {/* Background Image Container */}
 

@@ -46,7 +46,7 @@ export default function SubmitTicket() {
   };
 
   return (
-    <main className="w-full bg-[#0b0e11] text-[#eaecef] font-sans min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <main className="w-full bg-[#0b0e11] text-[#eaecef] min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ fontFamily: 'Arial, sans-serif' }}>
       <div className="max-w-2xl mx-auto">
         <div className="mb-10 text-center">
           <h1 className="text-3xl font-extrabold text-white mb-2">Submit a Support Ticket</h1>
@@ -64,19 +64,19 @@ export default function SubmitTicket() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-xs text-[#9096a2] mb-2 font-bold uppercase">Name</label>
-                    <Field name="name" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none" />
+                    <Field name="name" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none text-white" />
                     <ErrorMessage name="name" component="div" className="text-[#f6465d] text-[10px] mt-1" />
                   </div>
                   <div>
                     <label className="block text-xs text-[#9096a2] mb-2 font-bold uppercase">Email</label>
-                    <Field name="email" type="email" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none" />
+                    <Field name="email" type="email" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none text-white" />
                     <ErrorMessage name="email" component="div" className="text-[#f6465d] text-[10px] mt-1" />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-xs text-[#9096a2] mb-2 font-bold uppercase">Category</label>
-                  <Field as="select" name="category" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none">
+                  <Field as="select" name="category" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none text-white">
                     <option value="">Select a category</option>
                     <option value="Technical">Technical Issue</option>
                     <option value="Account">Account Security</option>
@@ -87,7 +87,7 @@ export default function SubmitTicket() {
 
                 <div>
                   <label className="block text-xs text-[#9096a2] mb-2 font-bold uppercase">Message</label>
-                  <Field as="textarea" name="message" rows="5" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none" />
+                  <Field as="textarea" name="message" rows="5" className="w-full bg-[#0b0e11] border border-[#2b3139] rounded-xl p-3 text-sm focus:border-[#f0b90b] outline-none text-white" />
                   <ErrorMessage name="message" component="div" className="text-[#f6465d] text-[10px] mt-1" />
                 </div>
 

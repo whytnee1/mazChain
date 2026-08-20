@@ -69,7 +69,7 @@ export default function MarketPage() {
   const renderPercentage = (value) => {
     const isPositive = value >= 0;
     return (
-      <span className={`font-sans font-medium tracking-tight ${isPositive ? "text-[#0ecb81]" : "text-[#f6465d]"}`}>
+      <span className={`font-medium tracking-tight ${isPositive ? "text-[#0ecb81]" : "text-[#f6465d]"}`}>
         {isPositive ? `+${value.toFixed(2)}%` : `${value.toFixed(2)}%`}
       </span>
     );
@@ -84,36 +84,36 @@ export default function MarketPage() {
   });
 
   return (
-    <main className="w-full bg-[#0b0e11] text-[#eaecef] font-sans min-h-screen selection:bg-[#f0b90b]/30 tracking-normal antialiased">
+    <main className="w-full bg-[#0b0e11] text-[#eaecef] min-h-screen selection:bg-[#f0b90b]/30 tracking-normal antialiased" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* HEADER SECTION METRICS CARD ROW */}
       <section className="bg-[#161a1e] border-b border-[#2b3139] py-6">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <div className="bg-[#0b0e11] border border-[#2b3139] p-4 rounded-xl">
-            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold font-sans">24h Market Volume</span>
-            <p className="text-xl font-bold text-white mt-1 font-sans tracking-tight">
+            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold">24h Market Volume</span>
+            <p className="text-xl font-bold text-white mt-1 tracking-tight">
               {loading ? "---" : formatLargeNumbers(Object.values(marketData).reduce((acc, t) => acc + t.volume, 0))}
             </p>
-            <span className="text-[10px] text-[#0ecb81] block mt-1 font-sans font-medium">▲ Decentralized Flow Active</span>
+            <span className="text-[10px] text-[#0ecb81] block mt-1 font-medium">▲ Decentralized Flow Active</span>
           </div>
 
           <div className="bg-[#0b0e11] border border-[#2b3139] p-4 rounded-xl">
-            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold font-sans">Dominant Asset Pair</span>
-            <p className="text-xl font-bold text-[#f0b90b] mt-1 font-sans tracking-tight">BTC / USD</p>
-            <span className="text-[10px] text-[#9096a2] block mt-1 font-sans">Slippage Tolerance: sub-0.01%</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold">Dominant Asset Pair</span>
+            <p className="text-xl font-bold text-[#f0b90b] mt-1 tracking-tight">BTC / USD</p>
+            <span className="text-[10px] text-[#9096a2] block mt-1">Slippage Tolerance: sub-0.01%</span>
           </div>
 
           <div className="bg-[#0b0e11] border border-[#2b3139] p-4 rounded-xl">
-            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold font-sans">Network Gas State</span>
-            <p className="text-xl font-bold text-white mt-1 font-sans tracking-tight">14 Gwei</p>
-            <span className="text-[10px] text-[#0ecb81] block mt-1 font-sans font-medium">Optimized Speed Standard</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold">Network Gas State</span>
+            <p className="text-xl font-bold text-white mt-1 tracking-tight">14 Gwei</p>
+            <span className="text-[10px] text-[#0ecb81] block mt-1 font-medium">Optimized Speed Standard</span>
           </div>
 
           <div className="bg-[#0b0e11] border border-[#2b3139] p-4 rounded-xl">
-            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold font-sans">Node Synchronization</span>
-            <p className="text-xl font-bold text-[#0ecb81] mt-1 font-sans tracking-tight">100% Operational</p>
-            <span className="text-[10px] text-[#474d57] block mt-1 font-sans">SSL Certificate Encrypted</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#9096a2] font-semibold">Node Synchronization</span>
+            <p className="text-xl font-bold text-[#0ecb81] mt-1 tracking-tight">100% Operational</p>
+            <span className="text-[10px] text-[#474d57] block mt-1">SSL Certificate Encrypted</span>
           </div>
 
         </div>
@@ -125,8 +125,8 @@ export default function MarketPage() {
         {/* Title Block and Realtime Controls Layout */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between pb-6 mb-8 gap-6 border-b border-[#2b3139]/60">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sans">Live Cryptosphere Quotes</h1>
-            <p className="text-sm text-[#9096a2] mt-1 font-sans">Analyze asset performance spreads, historical caps, and cross-chain metrics.</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Live Cryptosphere Quotes</h1>
+            <p className="text-sm text-[#9096a2] mt-1">Analyze asset performance spreads, historical caps, and cross-chain metrics.</p>
           </div>
 
           {/* Search Bar Input Container */}
@@ -136,7 +136,7 @@ export default function MarketPage() {
               placeholder="Search assets (e.g. BTC, PI...)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#161a1e] border border-[#2b3139] rounded-xl p-3 pl-10 text-sm font-sans text-white focus:outline-none focus:border-[#f0b90b] placeholder-[#474d57] transition shadow-inner"
+              className="w-full bg-[#161a1e] border border-[#2b3139] rounded-xl p-3 pl-10 text-sm text-white focus:outline-none focus:border-[#f0b90b] placeholder-[#474d57] transition shadow-inner"
             />
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[#474d57]">🔍</span>
           </div>
@@ -146,19 +146,19 @@ export default function MarketPage() {
         <div className="flex items-center space-x-2 mb-6 border-b border-[#2b3139] pb-px">
           <button 
             onClick={() => setActiveTab("all")}
-            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 font-sans ${activeTab === "all" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
+            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 ${activeTab === "all" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
           >
             All Markets
           </button>
           <button 
             onClick={() => setActiveTab("layer1")}
-            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 font-sans ${activeTab === "layer1" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
+            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 ${activeTab === "layer1" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
           >
             Core Layer-1 Networks
           </button>
           <button 
             onClick={() => setActiveTab("ecosystem")}
-            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 font-sans ${activeTab === "ecosystem" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
+            className={`px-4 py-3 text-sm font-semibold border-b-2 transition duration-200 ${activeTab === "ecosystem" ? "border-[#f0b90b] text-[#f0b90b]" : "border-transparent text-[#9096a2] hover:text-white"}`}
           >
             Ecosystem Tokens
           </button>
@@ -169,7 +169,7 @@ export default function MarketPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#2b3139] bg-[#0b0e11]/60 text-xs text-[#9096a2] font-semibold uppercase font-sans tracking-wider">
+                <tr className="border-b border-[#2b3139] bg-[#0b0e11]/60 text-xs text-[#9096a2] font-semibold uppercase tracking-wider">
                   <th className="px-6 py-4">Name</th>
                   <th className="px-6 py-4">Current Price</th>
                   <th className="px-6 py-4">24h Variance</th>
@@ -181,7 +181,7 @@ export default function MarketPage() {
               <tbody className="divide-y divide-[#2b3139] text-[14px]">
                 {filteredAssets.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="px-6 py-12 text-center text-sm text-[#474d57] font-sans tracking-wide">
+                    <td colSpan="6" className="px-6 py-12 text-center text-sm text-[#474d57] tracking-wide">
                       No live asset parameters match your filter configuration criteria.
                     </td>
                   </tr>
@@ -191,27 +191,27 @@ export default function MarketPage() {
                       
                       {/* Name Matrix Column */}
                       <td className="px-6 py-5 flex items-center space-x-3">
-                        <div className="w-8 h-8 bg-[#0b0e11] border border-[#2b3139] rounded-lg flex items-center justify-center font-bold text-white text-xs font-sans">
+                        <div className="w-8 h-8 bg-[#0b0e11] border border-[#2b3139] rounded-lg flex items-center justify-center font-bold text-white text-xs">
                           {token.symbol.slice(0, 2)}
                         </div>
                         <div>
-                          <span className="font-bold text-white tracking-wide block font-sans">{token.name}</span>
-                          <span className="text-[11px] text-[#9096a2] uppercase font-sans font-medium">{token.symbol} / USD</span>
+                          <span className="font-bold text-white tracking-wide block">{token.name}</span>
+                          <span className="text-[11px] text-[#9096a2] uppercase font-medium">{token.symbol} / USD</span>
                         </div>
                       </td>
 
                       {/* Current Fair Value Price Column */}
-                      <td className="px-6 py-5 font-bold text-white font-sans tracking-tight">
+                      <td className="px-6 py-5 font-bold text-white tracking-tight font-mono">
                         {loading ? <div className="h-4 w-20 bg-[#2b3139] animate-pulse rounded" /> : formatCurrency(token.price)}
                       </td>
 
                       {/* Percent Shifts Status Bar */}
-                      <td className="px-6 py-5">
+                      <td className="px-6 py-5 font-mono">
                         {loading ? <div className="h-4 w-12 bg-[#2b3139] animate-pulse rounded" /> : renderPercentage(token.change)}
                       </td>
 
                       {/* Combined Daily Boundary Ranges */}
-                      <td className="px-6 py-5 font-sans text-xs text-[#9096a2] hidden sm:table-cell tracking-tight">
+                      <td className="px-6 py-5 text-xs text-[#9096a2] hidden sm:table-cell tracking-tight font-mono">
                         {loading ? (
                           '---'
                         ) : (
@@ -223,7 +223,7 @@ export default function MarketPage() {
                       </td>
 
                       {/* Market Value Capital Metric */}
-                      <td className="px-6 py-5 font-sans text-[#9096a2] hidden md:table-cell tracking-tight">
+                      <td className="px-6 py-5 text-[#9096a2] hidden md:table-cell tracking-tight font-mono">
                         {loading ? '---' : formatLargeNumbers(token.marketCap)}
                       </td>
 
@@ -231,7 +231,7 @@ export default function MarketPage() {
                       <td className="px-6 py-5 text-right">
                         <Link 
                           href={`/trade?pair=${token.symbol.toLowerCase()}`}
-                          className="inline-block bg-[#2b3139] border border-transparent text-white text-xs px-4 py-2 rounded-xl font-bold transition duration-200 uppercase tracking-wide font-sans hover:bg-[#f0b90b] hover:text-[#0b0e11] hover:shadow-md"
+                          className="inline-block bg-[#2b3139] border border-transparent text-white text-xs px-4 py-2 rounded-xl font-bold transition duration-200 uppercase tracking-wide hover:bg-[#f0b90b] hover:text-[#0b0e11] hover:shadow-md"
                         >
                           Trade Node
                         </Link>
@@ -247,9 +247,9 @@ export default function MarketPage() {
 
         {/* BOTTOM METRICS WARNING BLOCK NOTICE */}
         <div className="mt-6 bg-[#161a1e] border border-[#2b3139] rounded-2xl p-4 flex items-start space-x-3">
-          <span className="text-base text-[#f0b90b] mt-0.5 font-sans">⚠️</span>
-          <p className="text-xs text-[#9096a2] leading-relaxed font-normal font-sans">
-            <strong className="text-white font-sans">Risk Exposure Framework Protocol:</strong> Digital asset values are exposed to heightened localized volatility curves. Execution metrics are computed processing multiple decentralized data feeds continuously. Please review localized slippage thresholds prior to routing transaction keys.
+          <span className="text-base text-[#f0b90b] mt-0.5">⚠️</span>
+          <p className="text-xs text-[#9096a2] leading-relaxed font-normal">
+            <strong className="text-white">Risk Exposure Framework Protocol:</strong> Digital asset values are exposed to heightened localized volatility curves. Execution metrics are computed processing multiple decentralized data feeds continuously. Please review localized slippage thresholds prior to routing transaction keys.
           </p>
         </div>
 

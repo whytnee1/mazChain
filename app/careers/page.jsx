@@ -6,8 +6,6 @@ import * as Yup from "yup";
 import { getFirestore, collection, addDoc } from "firebase/firestore";
 import { db } from "@/config/firebase"; 
 
-
-
 const NewsletterSchema = Yup.object().shape({
   email: Yup.string()
     .email("Invalid email format")
@@ -19,44 +17,41 @@ export default function NewsAndResearch() {
   const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
-  console.log("Checking Firebase connection...");
-  // Try to read a dummy document to see if the network responds
-  const testConn = async () => {
+    console.log("Checking Firebase connection...");
+    const testConn = async () => {
+      try {
+        console.log("Firebase DB instance:", db);
+      } catch (e) {
+        console.error("Firebase connection test failed:", e);
+      }
+    };
+    testConn();
+  }, []);
+
+  const handleSubscribe = async (values, { setSubmitting, resetForm }) => {
+    setSubmitting(true);
+    
+    const timeout = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error("Request timed out - check your Firebase connection")), 8000)
+    );
+
     try {
-      console.log("Firebase DB instance:", db);
-    } catch (e) {
-      console.error("Firebase connection test failed:", e);
+      const firestorePromise = addDoc(collection(db, "newsletter_subscribers"), {
+        email: values.email,
+        subscribedAt: new Date(),
+      });
+
+      await Promise.race([firestorePromise, timeout]);
+      
+      setStatusMessage("Successfully subscribed!");
+      resetForm();
+    } catch (error) {
+      console.error("DEBUG ERROR:", error); 
+      setStatusMessage(`Error: ${error.message || "Failed to connect to server"}`);
+    } finally {
+      setSubmitting(false);
     }
   };
-  testConn();
-}, []);
-
- const handleSubscribe = async (values, { setSubmitting, resetForm }) => {
-  setSubmitting(true);
-  
-  // Create a timeout promise to detect if Firebase is just hanging
-  const timeout = new Promise((_, reject) => 
-    setTimeout(() => reject(new Error("Request timed out - check your Firebase connection")), 8000)
-  );
-
-  try {
-    const firestorePromise = addDoc(collection(db, "newsletter_subscribers"), {
-      email: values.email,
-      subscribedAt: new Date(),
-    });
-
-    // Race the database call against the timeout
-    await Promise.race([firestorePromise, timeout]);
-    
-    setStatusMessage("Successfully subscribed!");
-    resetForm();
-  } catch (error) {
-    console.error("DEBUG ERROR:", error); 
-    setStatusMessage(`Error: ${error.message || "Failed to connect to server"}`);
-  } finally {
-    setSubmitting(false);
-  }
-};
 
   const newsArticles = [
     { category: "Research", title: "Optimizing Smart Order Routing for Sub-10ms Execution", date: "July 01, 2026", excerpt: "An in-depth look at our decentralized matching engine and how it minimizes slippage during high-volatility events.", readTime: "5 min read" },
@@ -67,7 +62,7 @@ export default function NewsAndResearch() {
   const categories = ["All", "Research", "Ecosystem", "Security"];
 
   return (
-    <main className="w-full bg-[#0b0e11] text-[#eaecef] font-sans min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <main className="w-full bg-[#0b0e11] text-[#eaecef] min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ fontFamily: 'Arial, sans-serif' }}>
       <div className="max-w-[1440px] mx-auto">
         <div className="mb-12">
           <h1 className="text-4xl font-extrabold text-white tracking-tight mb-4">
@@ -115,55 +110,53 @@ export default function NewsAndResearch() {
             ))}
         </div>
 
-        // Newsletter Signup Section
-<div className="mt-16 bg-[#161a1e] border border-[#f0b90b]/20 p-8 rounded-2xl">
-  <div className="mb-6">
-    <h4 className="text-white font-bold text-lg mb-1">Get Technical Updates</h4>
-    <p className="text-[#9096a2] text-xs">Join our newsletter to receive the latest research papers and ecosystem reports.</p>
-  </div>
+        <div className="mt-16 bg-[#161a1e] border border-[#f0b90b]/20 p-8 rounded-2xl">
+          <div className="mb-6">
+            <h4 className="text-white font-bold text-lg mb-1">Get Technical Updates</h4>
+            <p className="text-[#9096a2] text-xs">Join our newsletter to receive the latest research papers and ecosystem reports.</p>
+          </div>
 
-  <Formik
-    initialValues={{ email: "" }}
-    validationSchema={NewsletterSchema}
-    onSubmit={handleSubscribe}
-    validateOnChange={false}
-    validateOnBlur={true}
-  >
-    {({ isSubmitting, isValid }) => (
-      <Form className="flex flex-col w-full md:w-auto">
-        <div className="flex w-full">
-          <Field
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            className="bg-[#0b0e11] border border-[#2b3139] rounded-l-xl p-3 text-sm flex-grow md:w-64 focus:outline-none focus:border-[#f0b90b] text-white"
-          />
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className={`font-bold px-6 py-3 rounded-r-xl text-sm transition-all ${
-              isSubmitting 
-                ? "bg-[#474d57] text-[#9096a2] cursor-not-allowed" 
-                : "bg-[#f0b90b] text-[#0b0e11] hover:bg-[#d9a70a]"
-            }`}
+          <Formik
+            initialValues={{ email: "" }}
+            validationSchema={NewsletterSchema}
+            onSubmit={handleSubscribe}
+            validateOnChange={false}
+            validateOnBlur={true}
           >
-            {isSubmitting ? "Processing..." : "Subscribe"}
-          </button>
+            {({ isSubmitting, isValid }) => (
+              <Form className="flex flex-col w-full md:w-auto">
+                <div className="flex w-full">
+                  <Field
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    className="bg-[#0b0e11] border border-[#2b3139] rounded-l-xl p-3 text-sm flex-grow md:w-64 focus:outline-none focus:border-[#f0b90b] text-white"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`font-bold px-6 py-3 rounded-r-xl text-sm transition-all ${
+                      isSubmitting 
+                        ? "bg-[#474d57] text-[#9096a2] cursor-not-allowed" 
+                        : "bg-[#f0b90b] text-[#0b0e11] hover:bg-[#d9a70a]"
+                    }`}
+                  >
+                    {isSubmitting ? "Processing..." : "Subscribe"}
+                  </button>
+                </div>
+                
+                <div className="h-6 mt-2">
+                  <ErrorMessage name="email" component="div" className="text-[#f6465d] text-[10px] font-mono" />
+                  {statusMessage && (
+                    <p className={`text-[10px] font-mono ${statusMessage.includes("Error") ? "text-[#f6465d]" : "text-[#0ecb81]"}`}>
+                      {statusMessage}
+                    </p>
+                  )}
+                </div>
+              </Form>
+            )}
+          </Formik>
         </div>
-        
-        {/* Error/Success Messages */}
-        <div className="h-6 mt-2">
-          <ErrorMessage name="email" component="div" className="text-[#f6465d] text-[10px] font-mono" />
-          {statusMessage && (
-            <p className={`text-[10px] font-mono ${statusMessage.includes("Error") ? "text-[#f6465d]" : "text-[#0ecb81]"}`}>
-              {statusMessage}
-            </p>
-          )}
-        </div>
-      </Form>
-    )}
-  </Formik>
-</div>
       </div>
     </main>
   );

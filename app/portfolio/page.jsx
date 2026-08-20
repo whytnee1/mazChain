@@ -78,7 +78,7 @@ export default function PortfolioPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 p-6 md:p-12">
+    <div className="min-h-screen bg-slate-950 text-slate-200 p-6 md:p-12" style={{ fontFamily: "Arial, sans-serif" }}>
       <div className="max-w-4xl mx-auto">
         {/* Error/Success Notifications */}
         {errorMessage && <div className="mb-4 p-4 bg-red-500/10 border border-red-500 text-red-500 rounded-xl font-bold">{errorMessage}</div>}

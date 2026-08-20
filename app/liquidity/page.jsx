@@ -29,7 +29,7 @@ export default function ProofOfReserves() {
   const totalValue = assets.reduce((acc, curr) => acc + curr.valueUsd, 0);
 
   return (
-    <main className="w-full bg-[#0b0e11] text-[#eaecef] font-sans min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <main className="w-full bg-[#0b0e11] text-[#eaecef] min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ fontFamily: 'Arial, sans-serif' }}>
       <div className="max-w-[1440px] mx-auto">
         
         <div className="mb-12">

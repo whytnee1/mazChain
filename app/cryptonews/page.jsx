@@ -201,12 +201,7 @@ export default function CryptoNewsPage() {
   });
 
   return (
-    /* 
-      STYLE UPGRADE LOGIC:
-      - Changed base styling to standard font-sans with antialiased rendering.
-      - Enforced custom font-families system wide for standard geometric clean reading patterns.
-    */
-    <div className="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans selection:bg-rose-500/30 tracking-normal" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' }}>
+    <div className="min-h-screen bg-slate-950 text-slate-200 antialiased tracking-normal" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* Editorial Dashboard Top Navbar */}
       <header className="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-4 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -415,7 +410,6 @@ export default function CryptoNewsPage() {
                     >
                       {article.title}
                     </h2>
-                    {/* READABILITY LEAP: Upgraded to text-slate-100, text-base, and explicit leading-relaxed line height */}
                     <p className="text-slate-100 font-normal text-base leading-relaxed tracking-normal mt-2.5 text-justify">
                       {article.summary}
                     </p>
@@ -498,7 +492,6 @@ export default function CryptoNewsPage() {
                 <span className="text-slate-300">Class: <strong className="font-mono text-white bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">{selectedArticle.sourceWeight}</strong></span>
               </div>
 
-              {/* READABILITY IMPROVEMENT: Increased line-height here to leading-loose for clean structural tracking */}
               <div className="text-slate-100 font-normal text-base sm:text-lg leading-loose tracking-normal flex flex-col gap-5 mt-1">
                 <p className="font-bold text-white bg-slate-950/40 p-4 border-l-4 border-rose-500 rounded-r text-justify leading-relaxed text-base">
                   {selectedArticle.summary}

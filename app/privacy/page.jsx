@@ -3,12 +3,11 @@ import React from 'react';
 import Link from 'next/link';
 import { IoArrowBackSharp } from "react-icons/io5";
 
-
 export default function PrivacyPolicyPage() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] font-sans flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* Background Decorative Glows */}
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#f0b90b]/5 rounded-full blur-[120px] pointer-events-none" />
@@ -87,10 +86,11 @@ export default function PrivacyPolicyPage() {
           <span className="text-xs text-[#9096a2]">
             © {currentYear} mazChain. All rights reserved.
           </span>
+
           <div className="flex space-x-4">
             <Link 
               href="/create" 
-              className="bg-[#f0b90b] hover:bg-[#f8d153] text-[#0b0e11] font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-md duration-200"
+              className="bg-[#f0b90b] hover:bg-[#f8d153] text-[#0b0e11] font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-md duration-200 flex items-center gap-2"
             >
              <IoArrowBackSharp /> Back
             </Link>

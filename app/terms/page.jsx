@@ -7,7 +7,7 @@ export default function TermsOfServicePage() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] font-sans flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* Background Decorative Glows */}
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#f0b90b]/5 rounded-full blur-[120px] pointer-events-none" />
@@ -29,14 +29,14 @@ export default function TermsOfServicePage() {
           
           <section>
             <h2 className="text-base font-semibold text-[#f0b90b] mb-2">1. Agreement to Terms</h2>
-            <p className=" opacity-90 leading-relaxed">
+            <p className="opacity-90 leading-relaxed">
               By accessing or using the mazChain platform, services, or applications (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not access or use the Service.
             </p>
           </section>
 
           <section>
             <h2 className="text-base font-semibold text-[#f0b90b] mb-2">2. Eligibility & Account Security</h2>
-            <p className=" opacity-90 leading-relaxed mb-2">
+            <p className="opacity-90 leading-relaxed mb-2">
               To register an account, you must be at least 18 years old or the age of majority in your jurisdiction. You are responsible for maintaining the confidentiality of your account credentials, including your password, API keys, and private keys.
             </p>
             <p className="opacity-90 leading-relaxed">
@@ -84,10 +84,11 @@ export default function TermsOfServicePage() {
           <span className="text-xs text-[#9096a2]">
             © {currentYear} mazChain. All rights reserved.
           </span>
+
           <div className="flex space-x-4">
             <Link 
               href="/create" 
-              className="bg-[#f0b90b] hover:bg-[#f8d153] text-[#0b0e11] font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-md duration-200"
+              className="bg-[#f0b90b] hover:bg-[#f8d153] text-[#0b0e11] font-semibold text-sm px-6 py-2.5 rounded-lg transition shadow-md duration-200 flex items-center gap-2"
             >
              <IoArrowBackSharp /> Back
             </Link>

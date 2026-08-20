@@ -23,7 +23,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] font-sans flex">
+    <main className="min-h-screen bg-[#0b0e11] text-[#eaecef] flex" style={{ fontFamily: 'Arial, sans-serif' }}>
       {/* Sidebar: Sticky and fixed height */}
       <aside className="w-64 border-r border-[#2b3139] bg-[#161a1e] p-6 flex flex-col h-screen sticky top-0 shrink-0">
         <div className="mb-10">

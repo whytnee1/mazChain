@@ -113,7 +113,7 @@ export default function Navbar() {
   const handleClose = () => setAnchorEl(null);
 
   return (
-    <header className="w-full bg-slate-900 text-white shadow-md border-b border-slate-800 sticky top-0 z-50">
+    <header className="w-full bg-slate-900 text-white shadow-md border-b border-slate-800 sticky top-0 z-50 font-sans" style={{ fontFamily: 'Arial, sans-serif' }}>
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes customMarquee {
           0% { transform: translate3d(0, 0, 0); }
@@ -124,7 +124,7 @@ export default function Navbar() {
         }
       `}} />
 
-      <div className="w-full bg-slate-950 text-xs py-2 overflow-hidden relative border-b border-slate-800 flex items-center">
+      <div className="w-full bg-slate-950 text-xs py-2 overflow-hidden relative border-b border-slate-800 flex items-center font-sans">
         <div className="whitespace-nowrap flex gap-8 animate-marquee-active hover:[animation-play-state:paused]">
           {[...cryptoData, ...cryptoData].map((coin, index) => (
             <div key={index} className="flex items-center gap-2 inline-flex mx-4">
@@ -217,7 +217,7 @@ export default function Navbar() {
         )}
       </div>
 
-      <Menu id="basic-menu" anchorEl={anchorEl} open={open} onClose={handleClose} sx={{ '& .MuiPaper-root': { backgroundColor: '#0f172a', color: '#e2e8f0', border: '1px solid #334155' } }}>
+      <Menu id="basic-menu" anchorEl={anchorEl} open={open} onClose={handleClose} sx={{ '& .MuiPaper-root': { backgroundColor: '#0f172a', color: '#e2e8f0', border: '1px solid #334155', fontFamily: 'Arial, sans-serif' } }}>
         <MenuItem onClick={handleClose}><Link href="/profile" className="font-semibold text-sm hover:text-amber-400 w-full">Profile Dashboard</Link></MenuItem>
         <MenuItem onClick={handleClose}><Link href="/wallet" className="font-semibold text-sm hover:text-amber-400 w-full">My Wallet</Link></MenuItem>
         <MenuItem onClick={handleLogout}><span className="w-full text-red-400 font-bold text-sm cursor-pointer">Logout</span></MenuItem>

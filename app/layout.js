@@ -14,11 +14,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const playfair = Playfair({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"]
-})
-
+const arial = {
+  className: "font-sans font-bold"
+}
 export const metadata = {
   title: "mazChain | Secure. Smart. Decentralized.",
   description: "Securing Your Future in the Digital World",
@@ -31,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${playfair.className}  h-full antialiased`}
+      className={`${arial.className}  h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Provider>

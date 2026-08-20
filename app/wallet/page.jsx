@@ -242,7 +242,7 @@ export default function WalletPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans">
+    <div className="min-h-screen bg-slate-950 text-slate-100" style={{ fontFamily: 'Arial, sans-serif' }}>
       
       {/* Top Asset Metrics Context Bar Header */}
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs">
@@ -266,7 +266,7 @@ export default function WalletPage() {
             </div>
             <p className="text-base font-bold text-emerald-400 font-mono mt-0.5">
               {hideBalances ? '********' : `$${totalEstimatedEquity.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-              <span className="text-xs text-slate-400 font-normal ml-1 font-sans">USDT</span>
+              <span className="text-xs text-slate-400 font-normal ml-1" style={{ fontFamily: 'Arial, sans-serif' }}>USDT</span>
             </p>
           </div>
         </div>
@@ -341,7 +341,7 @@ export default function WalletPage() {
                 <div className="divide-y divide-slate-800/40">
                   {transactionLogs.map((log) => (
                     <div key={log.id} className="py-3 flex items-center justify-between text-xs font-mono">
-                      <div className="flex items-center gap-3 font-sans">
+                      <div className="flex items-center gap-3" style={{ fontFamily: 'Arial, sans-serif' }}>
                         <div className={`p-1.5 rounded ${log.type === 'Deposit' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
                           {log.type === 'Deposit' ? <FiArrowDownRight className="w-3.5 h-3.5" /> : <FiArrowUpRight className="w-3.5 h-3.5" />}
                         </div>
@@ -354,7 +354,7 @@ export default function WalletPage() {
                         <p className={`font-bold ${log.type === 'Deposit' ? 'text-emerald-400' : 'text-slate-300'}`}>
                           {log.type === 'Deposit' ? '+' : '-'}{log.amount} {log.asset}
                         </p>
-                        <span className={`text-[10px] bg-slate-950 px-1.5 py-0.5 rounded border font-sans mt-1 inline-block ${log.status === 'Completed' ? 'text-emerald-400 border-emerald-500/10' : 'text-amber-400 border-amber-500/10'}`}>{log.status}</span>
+                        <span className={`text-[10px] bg-slate-950 px-1.5 py-0.5 rounded border mt-1 inline-block ${log.status === 'Completed' ? 'text-emerald-400 border-emerald-500/10' : 'text-amber-400 border-amber-500/10'}`} style={{ fontFamily: 'Arial, sans-serif' }}>{log.status}</span>
                       </div>
                     </div>
                   ))}
@@ -484,7 +484,8 @@ export default function WalletPage() {
                     <button 
                       type="button" 
                       onClick={handleCopyAddress}
-                      className="bg-slate-800 hover:bg-slate-700 p-2 rounded text-slate-300 hover:text-white shrink-0 transition-colors font-sans"
+                      className="bg-slate-800 hover:bg-slate-700 p-2 rounded text-slate-300 hover:text-white shrink-0 transition-colors"
+                      style={{ fontFamily: 'Arial, sans-serif' }}
                       title="Copy Address to Clipboard"
                     >
                       {copied ? <span className="text-[10px] text-emerald-400 font-bold px-0.5">Copied!</span> : <FaCopy className="w-3.5 h-3.5" />}
@@ -535,7 +536,7 @@ export default function WalletPage() {
                         className="bg-transparent text-left font-mono text-slate-100 text-xs font-semibold focus:outline-none w-40 mt-0.5 placeholder-slate-700"
                       />
                     </div>
-                    <div className="text-right font-sans">
+                    <div className="text-right">
                       <button 
                         type="button"
                         onClick={() => withdrawFormik.setFieldValue('amount', activeAsset.balance)}

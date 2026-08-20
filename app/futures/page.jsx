@@ -231,7 +231,7 @@ export default function FuturesTradingPage() {
   }[chartTheme];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans tracking-normal antialiased">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-['Arial',sans-serif] tracking-normal antialiased">
       
       {/* Top Ticker & Coin Navigation Layer */}
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur px-6 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
@@ -418,7 +418,7 @@ export default function FuturesTradingPage() {
                       }}
                     ></div>
                     
-                  </div>
+                </div>
                 ))}
               </div>
 
@@ -477,7 +477,7 @@ export default function FuturesTradingPage() {
                       <tr key={idx} className="hover:bg-slate-800/20 transition-colors">
                         <td className="py-3 font-semibold flex items-center gap-2">
                           <span className={`w-1.5 h-1.5 rounded-full ${pos.type === 'Long' ? 'bg-emerald-500' : 'bg-rose-500'}`}></span>
-                          {pos.symbol} <span className={`text-[10px] ${pos.type === 'Long' ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10'} px-1 rounded font-sans`}>{pos.type}</span>
+                          {pos.symbol} <span className={`text-[10px] ${pos.type === 'Long' ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10'} px-1 rounded font-['Arial',sans-serif]`}>{pos.type}</span>
                         </td>
                         <td className="py-3 font-mono text-slate-200">{pos.size}</td>
                         <td className="py-3 font-mono text-slate-300">
@@ -535,85 +535,85 @@ export default function FuturesTradingPage() {
               <div className="bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-xs flex justify-between items-center">
                 <span className="text-slate-400">Leverage</span>
                 <span className="font-bold text-amber-400 font-mono">{leverage}x</span>
-              </div>
             </div>
+          </div>
 
-            {/* Custom Leverage Sizing Range Inputs */}
-            <div className="px-1">
-              <input 
-                type="range" min="1" max="125" value={leverage} 
-                onChange={(e) => setLeverage(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer h-1 bg-slate-800 rounded-lg appearance-none"
-              />
-              <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
-                <span>1x</span><span>25x</span><span>50x</span><span>75x</span><span>100x</span><span>125x</span>
-              </div>
+          {/* Custom Leverage Sizing Range Inputs */}
+          <div className="px-1">
+            <input 
+              type="range" min="1" max="125" value={leverage} 
+              onChange={(e) => setLeverage(Number(e.target.value))}
+              className="w-full accent-emerald-500 cursor-pointer h-1 bg-slate-800 rounded-lg appearance-none"
+            />
+            <div className="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+              <span>1x</span><span>25x</span><span>50x</span><span>75x</span><span>100x</span><span>125x</span>
             </div>
+          </div>
 
-            {/* Order Type Selectors Tabs */}
-            <div className="bg-slate-950 p-1 rounded-lg border border-slate-800 flex">
-              {['Limit', 'Market'].map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => {
-                    setOrderType(type);
-                    setTxNotification(null);
-                  }}
-                  className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${
-                    orderType === type ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  {type}
-                </button>
-              ))}
-            </div>
+          {/* Order Type Selectors Tabs */}
+          <div className="bg-slate-950 p-1 rounded-lg border border-slate-800 flex">
+            {['Limit', 'Market'].map((type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => {
+                  setOrderType(type);
+                  setTxNotification(null);
+                }}
+                className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${
+                  orderType === type ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
 
-            {/* Formik Form Container Block */}
-            <form onSubmit={formik.handleSubmit} className="flex flex-col gap-3 text-xs">
-              {orderType === 'Limit' && (
-                <div>
-                  <div className={`bg-slate-950 border rounded-lg p-2.5 flex justify-between items-center transition-colors ${formik.touched.orderPrice && formik.errors.orderPrice ? 'border-rose-500' : 'border-slate-800 focus-within:border-slate-700'}`}>
-                    <span className="text-slate-500 font-medium">Order Price</span>
-                    <div className="text-right">
-                      <input 
-                        type="text" 
-                        name="orderPrice"
-                        value={formik.values.orderPrice} 
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        className="bg-transparent text-right font-mono text-slate-100 font-semibold focus:outline-none w-28"
-                      />
-                      <span className="text-slate-500 ml-1.5 font-semibold text-[10px]">USDT</span>
-                    </div>
-                  </div>
-                  {formik.touched.orderPrice && formik.errors.orderPrice && (
-                    <p className="text-rose-500 text-[10px] mt-1 ml-1 font-medium">{formik.errors.orderPrice}</p>
-                  )}
-                </div>
-              )}
-
+          {/* Formik Form Container Block */}
+          <form onSubmit={formik.handleSubmit} className="flex flex-col gap-3 text-xs">
+            {orderType === 'Limit' && (
               <div>
-                <div className={`bg-slate-950 border rounded-lg p-2.5 flex justify-between items-center transition-colors ${formik.touched.sizeAmount && formik.errors.sizeAmount ? 'border-rose-500' : 'border-slate-800 focus-within:border-slate-700'}`}>
-                  <span className="text-slate-500 font-medium">Size Amount</span>
+                <div className={`bg-slate-950 border rounded-lg p-2.5 flex justify-between items-center transition-colors ${formik.touched.orderPrice && formik.errors.orderPrice ? 'border-rose-500' : 'border-slate-800 focus-within:border-slate-700'}`}>
+                  <span className="text-slate-500 font-medium">Order Price</span>
                   <div className="text-right">
                     <input 
                       type="text" 
-                      placeholder="0.00" 
-                      name="sizeAmount"
-                      value={formik.values.sizeAmount} 
+                      name="orderPrice"
+                      value={formik.values.orderPrice} 
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      className="bg-transparent text-right font-mono text-slate-100 font-semibold focus:outline-none w-28 placeholder-slate-700"
+                      className="bg-transparent text-right font-mono text-slate-100 font-semibold focus:outline-none w-28"
                     />
-                    <span className="text-slate-500 ml-1.5 font-semibold text-[10px]">{currentCoinConfig?.unit}</span>
+                    <span className="text-slate-500 ml-1.5 font-semibold text-[10px]">USDT</span>
                   </div>
                 </div>
-                {formik.touched.sizeAmount && formik.errors.sizeAmount && (
-                  <p className="text-rose-500 text-[10px] mt-1 ml-1 font-medium">{formik.errors.sizeAmount}</p>
+                {formik.touched.orderPrice && formik.errors.orderPrice && (
+                  <p className="text-rose-500 text-[10px] mt-1 ml-1 font-medium">{formik.errors.orderPrice}</p>
                 )}
               </div>
-            </form>
+            )}
+
+            <div>
+              <div className={`bg-slate-950 border rounded-lg p-2.5 flex justify-between items-center transition-colors ${formik.touched.sizeAmount && formik.errors.sizeAmount ? 'border-rose-500' : 'border-slate-800 focus-within:border-slate-700'}`}>
+                <span className="text-slate-500 font-medium">Size Amount</span>
+                <div className="text-right">
+                  <input 
+                    type="text" 
+                    placeholder="0.00" 
+                    name="sizeAmount"
+                    value={formik.values.sizeAmount} 
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    className="bg-transparent text-right font-mono text-slate-100 font-semibold focus:outline-none w-28 placeholder-slate-700"
+                  />
+                  <span className="text-slate-500 ml-1.5 font-semibold text-[10px]">{currentCoinConfig?.unit}</span>
+                </div>
+              </div>
+              {formik.touched.sizeAmount && formik.errors.sizeAmount && (
+                <p className="text-rose-500 text-[10px] mt-1 ml-1 font-medium">{formik.errors.sizeAmount}</p>
+            )}
+            </div>
+          </form>
 
             {/* Account Metrics Dynamic Displays */}
             <div className="text-[11px] text-slate-400 flex flex-col gap-1.5 border-t border-b border-slate-800/60 py-3 font-medium">
